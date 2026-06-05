@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Премиум Автосалон | DRIVE</title>
+    <!-- Подключаем Bootstrap 5 для красивого и современного дизайна -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --main-color: #1a1a1a;
+            --accent-color: #e01e37;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+        }
+        .navbar {
+            background-color: var(--main-color);
+        }
+        .hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            height: 60vh;
+            display: flex;
+            align-items: center;
+            color: white;
+        }
+        .btn-accent {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            transition: 0.3s;
+        }
+        .btn-accent:hover {
+            background-color: #b10f24;
+            color: white;
+        }
+        .car-card {
+            border: none;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        .car-card:hover {
+            transform: translateY(-5px);
+        }
+        .filter-btn.active {
+            background-color: var(--accent-color) !important;
+            color: white !important;
+            border-color: var(--accent-color) !important;
+        }
+        footer {
+            background-color: var(--main-color);
+            color: #ccc;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Навигация (Шапка сайта) -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-uppercase" href="#">⚡ DRIVE AUTO</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="#catalog">Каталог</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#order">Оставить заявку</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contacts">Контакты</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Главный баннер (Hero) -->
+    <header class="hero-section text-center text-md-start">
+        <div class="container">
+            <div class="col-md-8 col-lg-6">
+                <h1 class="display-4 fw-bold mb-3">Найдите автомобиль своей мечты</h1>
+                <p class="lead mb-4">Лучшие цены, официальная гарантия и тест-драйв любой модели в день обращения.</p>
+                <a href="#catalog" class="btn btn-accent btn-lg px-4">Смотреть каталог</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Секция Каталога -->
+    <section id="catalog" class="container py-5">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">Автомобили в наличии</h2>
+            <p class="text-muted">Воспользуйтесь фильтром для быстрого поиска</p>
+            
+            <!-- Кнопки фильтрации -->
+            <div class="mt-4" id="filter-buttons">
+                <button class="btn btn-outline-dark filter-btn active me-2 mb-2" onclick="filterCars('all')">Все авто</button>
+                <button class="btn btn-outline-dark filter-btn me-2 mb-2" onclick="filterCars('sedan')">Седаны</button>
+                <button class="btn btn-outline-dark filter-btn me-2 mb-2" onclick="filterCars('suv')">Внедорожники</button>
+                <button class="btn btn-outline-dark filter-btn me-2 mb-2" onclick="filterCars('estate')">Универсалы</button>
+                <button class="btn btn-outline-dark filter-btn mb-2" onclick="filterCars('electric')">Электромобили</button>
+            </div>
+        </div>
+
+        <!-- Карточки автомобилей -->
+        <div class="row g-4" id="cars-grid">
+            
+            <!-- Lexus LX 570 -->
+            <div class="col-md-6 col-lg-4 car-item" data-category="suv">
+                <div class="card car-card h-100">
+                    <img src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=600&q=80" class="card-img-top" alt="Lexus LX 570">
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold">Lexus LX 570</h5>
+                        <p class="text-muted mb-2">Объем: 5.7 л V8 | Мощность: 367 л.с. | 4WD</p>
+                        <h4 class="text-danger fw-bold mb-3">8 900 000 ₽</h4>
+                        <a href="#order" class="btn btn-dark w-100" onclick="selectCar('Lexus LX 570')">Купить / Тест-драйв</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Audi A6 -->
+            <div class="col-md-6 col-lg-4 car-item" data-category="sedan">
+                <div class="card car-card h-100">
+                    <img src="https://images.unsplash.com/photo-1606016159991-dfe4f2746ad5?auto=format&fit=crop&w=600&q=80" class="card-img-top" alt="Audi A6">
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold">Audi A6</h5>
+                        <p class="text-muted mb-2">Объем: 2.0 л TFSI | Мощность: 245 л.с. | Quattro</p>
+                        <h4 class="text-danger fw-bold mb-3">4 500 000 ₽</h4>
+                        <a href="#order" class="btn btn-dark w-100" onclick="selectCar('Audi A6')">Купить / Тест-драйв</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hyundai Sonata -->
+            <div class="col-md-6 col-lg-4 car-item" data-category="sedan">
+                <div class="card car-card h-100">
+                    <img src="https://images.unsplash.com/photo-1616422285623-13ff0162193c?auto=format&fit=crop&w=600&q=80" class="card-img-top" alt="Hyundai Sonata">
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold">Hyundai Sonata</h5>
+                        <p class="text-muted mb-2">Объем: 2.5 л | Мощность: 180 л.с. | АКПП</p>
+                        <h4 class="text-danger fw-bold mb-3">2 650 000 ₽</h4>
+                        <a href="#order" class="btn btn-dark w-100" onclick="selectCar('Hyundai Sonata')">Купить / Тест-драйв</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Volkswagen Passat -->
+            <div class="col-md-6 col-lg-4 car-item" data-category="estate">
+                <div class="card car-card h-100">
+                    <img src="https://images.unsplash.com/photo-1617650728468-8581e439c864?auto=format&fit=crop&w=600&q=80" class="card-img-top" alt="Volkswagen Passat">
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold">Volkswagen Passat</h5>
+                        <p class="text-muted mb-2">Объем: 2.0 л TDI | Мощность: 150 л.с. | DSG</p>
+                        <h4 class="text-danger fw-bold mb-3">2 300 000 ₽</h4>
+                        <a href="#order" class="btn btn-dark w-100" onclick="selectCar('Volkswagen Passat')">Купить / Тест-драйв</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hyundai Grandeur 2018 -->
+            <div class="col-md-6 col-lg-4 car-item" data-category="sedan">
+                <div class="card car-card h-100">
+                    <img src="https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&w=600&q=80" class="card-img-top" alt="Hyundai Grandeur 2018">
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold">Hyundai Grandeur (2018)</h5>
+                        <p class="text-muted mb-2">Объем: 2.4 л | Мощность: 190 л.с. | АКПП</p>
+                        <h4 class="text-danger fw-bold mb-3">2 150 000 ₽</h4>
+                        <a href="#order" class="btn btn-dark w-100" onclick="selectCar('Hyundai Grandeur 2018')">Купить / Тест-драйв</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Электромобиль (из прошлого набора) -->
+            <div class="col-md-6 col-lg-4 car-item" data-category="electric">
+                <div class="card car-card h-100">
+                    <img src="https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?auto=format&fit=crop&w=600&q=80" class="card-img-top" alt="Электромобиль">
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold">Electro Storm X</h5>
+                        <p class="text-muted mb-2">Запас хода: 520 км | Батарея: 85 кВтч</p>
+                        <h4 class="text-danger fw-bold mb-3">5 600 000 ₽</h4>
+                        <a href="#order" class="btn btn-dark w-100" onclick="selectCar('Electro Storm X')">Купить / Тест-драйв</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Секция формы заказа -->
+    <section id="order" class="bg-light py-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-8 col-lg-6">
+                    <div class="bg-white p-4 p-sm-5 rounded shadow-sm">
+                        <h3 class="fw-bold text-center mb-4">Оставить заявку</h3>
+                        
+                        <!-- Уведомление об успешной отправке -->
+                        <div id="success-alert" class="alert alert-success d-none" role="alert">
+                            ✨ Спасибо! Ваша заявка принята. Менеджер свяжется с вами в течение 10 минут.
+                        </div>
+
+                        <form id="car-form" onsubmit="handleFormSubmit(event)">
+                            <div class="mb-3">
+                                <label for="carSelect" class="form-label">Выбранный автомобиль</label>
+                                <input type="text" class="form-control" id="carSelect" placeholder="Выберите машину из каталога или укажите сами" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="userName" class="form-label">Ваше имя</label>
+                                <input type="text" class="form-control" id="userName" placeholder="Иван Иванов" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="userPhone" class="form-label">Номер телефона</label>
+                                <input type="tel" class="form-control" id="userPhone" placeholder="+7 (999) 000-00-00" required>
+                            </div>
+                            <button type="submit" class="btn btn-accent w-100 btn-lg mt-3">Отправить запрос</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Подвал (Контакты) -->
+    <footer id="contacts" class="py-4 mt-auto">
+        <div class="container text-center text-md-start">
+            <div class="row">
+                <div class="col-md-6 mb-3 mb-md-0">
+                    <h5 class="fw-bold text-white">⚡ DRIVE AUTO</h5>
+                    <p class="small mb-0">Официальный дилер лучших мировых брендов.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="mb-1">📍 г. Москва, ул. Автомобильная, д. 25</p>
+                    <p class="mb-0">📞 Телефон: +7 (495) 123-45-67</p>
+                </div>
+            </div>
+            <hr class="bg-secondary my-3">
+            <div class="text-center small text-muted">
+                &copy; 2026 DRIVE AUTO. Все права защищены.
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript логика -->
+    <script>
+        function filterCars(category) {
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            if (event) {
+                event.target.classList.add('active');
+            }
+
+            const cars = document.querySelectorAll('.car-item');
+            cars.forEach(car => {
+                if (category === 'all' || car.getAttribute('data-category') === category) {
+                    car.style.display = 'block';
+                } else {
+                    car.style.display = 'none';
+                }
+            });
+        }
+
+        function selectCar(carName) {
+            document.getElementById('carSelect').value = carName;
+        }
+
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            const alertBox = document.getElementById('success-alert');
+            alertBox.classList.remove('d-none');
+            document.getElementById('car-form').reset();
+            setTimeout(() => {
+                alertBox.classList.add('d-none');
+            }, 5000);
+        }
+    </script>
+
+    <!-- Подключаем скрипты Bootstrap -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
